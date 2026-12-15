@@ -22,10 +22,10 @@ const ReceipeSilder = ({ title, fetchUrl }) => {
   };
 
   if (loading) {
-    <div cllassName='text-center p-8 text-gray-300'>
+   return (<div className='text-center p-8 text-gray-300'>
       <Loader className='animate-spin inline-block mr-2 text-blue-400' />
       Loading {title}...
-    </div>
+    </div>)
   }
 
   return (

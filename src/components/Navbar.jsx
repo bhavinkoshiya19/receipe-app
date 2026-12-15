@@ -1,32 +1,38 @@
 import { Search, Zap } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
-const Navbar = () => {
+const Navbar = ({ handleSearch }) => {
     const [input, setInput] = useState('')
-    const handleSearch = (e) => {
+    const navigate = useNavigate()
+
+    const handleSubmit = (e) => {
         e.preventDefault()
-        console.log(input)
+        const trimmed = input.trim()
+        if (!trimmed) return
+
+        handleSearch?.(trimmed)
+        navigate(`/search/${encodeURIComponent(trimmed)}?type=s`)
         setInput('')
     }
     return (
         <>
             <nav className='sticky top-0 z-50 bg-gray-950/90 
-            backdrop-blur-md shadow-2xl shadow-black/50 border-b border-r-blue-900/50'>
+            backdrop-blur-md shadow-2xl shadow-black/50 border-b border-blue-900/50'>
                 <div className='max-w-8xl mx-auto px-4 sm:px-6 lg:px-8'>
                     <div className='flex justify-between items-center h-16'>
                         <Link to={'/'} className='flex items-center text-2xl font-black text-white 
                         hover:text-blue-400 transition duration-300 tracking-widest'>
                             <Zap className='mr-2 w-7 h-7 text-yellow-400 fill-yellow-400/20' />
-                            <span className='text-blue-400'> Pro</span>Chef
+                            <span className='text-blue-400'>Pro</span>Chef
                         </Link>
 
-                        <form onSubmit={handleSearch} className='flex-1 max-w-lg mx-4 hidden sm:flex'>
+                        <form onSubmit={handleSubmit} className='flex-1 max-w-lg mx-4 hidden sm:flex'>
                             <input type='text' 
-                                placeholder='Search for recipes...'
+                                placeholder='Search dishes, ingredients, or cuisine...'
                                 className='w-full px-5 py-2 border border-gray-700 bg-gray-900
                                 text-gray-50 rounded-l-full focus:outline-none focus:ring-4 focus:ring-blue-600/50 transition 
-                                placeholder:text-gray-500 shadow-inner shadow-black/50'
+                                placeholder-gray-500 shadow-inner shadow-black/50'
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                             />

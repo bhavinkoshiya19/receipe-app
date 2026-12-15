@@ -1,7 +1,7 @@
 import { useFetch } from './useFetch'
-import ReceipeCard from './ReceipeCard'
 import SliderModule from "react-slick";
 import { Clock, Loader } from 'lucide-react'
+import { Link } from "react-router-dom";
 
 const Slider = SliderModule.default || SliderModule;
 
@@ -27,10 +27,10 @@ const TredingReceipe = ({ title, fetchUrl }) => {
   };
 
   if (loading) {
-    <div cllassName='text-center p-8 text-gray-300'>
+    return (<div className='text-center p-8 text-gray-300'>
       <Loader className='animate-spin inline-block mr-2 text-blue-400' />
       Loading {title}...
-    </div>
+    </div>)
   }
 
   return (
@@ -45,19 +45,17 @@ const TredingReceipe = ({ title, fetchUrl }) => {
           <Slider {...settings}>
             {meals.length > 0 && (meals.map((meal) => (
               <div key={meal.idMeal} className='px-10 flex justify-center'>
-                <div className='relative bg-gray-900 rounded-xl shadow-lg shadow-black/50 overflow-hidden
-    group transform transition duration-500
-     cursor-pointer border border-gray-800 hover: shadow-blue-600/50 mb-4'>
-                  <div className='absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-blue-500/100 transition'>
+                <Link to={`/recipe/${meal.idMeal}/`}>
+
+                  <div className='relative bg-gray-900 rounded-xl shadow-xl shadow-black/50 overflow-hidden group transform transition duration-500 cursor-pointer border border-gray-800 hover:shadow-blue-600/50 mb-5'>
+                    <div className='absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-blue-500/80 transition duration-500'></div>
+
+                    <div className='flex justify-center items-center p-5'>
+                      <img src={meal?.strMealThumb} alt=''
+                        className='h-[120px] w-[120px] rounded-xl border border-yellow-400 transition duration-500 group-hover:scale-105' />
+                    </div>
                   </div>
-
-                  <div className='flex justify-center items-centeer p-5'>
-                    <img src={meal.strMealThumb} alt=''
-                      className='h-[120px] w-[120px] rounded-xl border border-yellow-400 transition duration-500 group-hover:scale-105' />
-                  </div>
-
-                </div>
-
+                </Link>
               </div>
             ))
             )}</Slider>
